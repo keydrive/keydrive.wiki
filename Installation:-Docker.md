@@ -27,6 +27,9 @@ Docker is probably the easiest way to install ClearCloud.
           POSTGRES_DB: clearcloud
           POSTGRES_USER: clearcloud
           POSTGRES_PASSWORD: "change me to a secure password"
+        volumes:
+          # We need to store the database files somewhere
+          - /path/to/your/database/storage:/var/lib/postgresql/data
     ```
 4. Run `docker compose up -d` to start the stack
 5. Open clearcloud on http://localhost:5555 or http://<your-server-ip>:5555
